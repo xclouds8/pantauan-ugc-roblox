@@ -149,7 +149,7 @@ function cardHTML(it){
     :`<span><b>${fmt(it.left)}</b>${it.total?" / "+fmt(it.total):""}</span><b>${p==null?"":p+"%"}</b>`;
   return `<article class="card" data-card="${it.id}">
    <div class="thumb">${badge(it)}<span class="letter">${esc((it.name||"?").trim()[0].toUpperCase())}</span>
-   <img loading="lazy" alt="Foto ${esc(it.name)}" ${aid?`data-asset="${aid}"`:""} data-catalog-img="${it.img&&String(it.img).startsWith("data:")?"1":""}"></div>
+   <img loading="lazy" alt="Foto ${esc(it.name)}" ${aid?`data-asset="${aid}"`:(it.img&&String(it.img).startsWith("data:")?`src="${it.img}" onload="this.classList.add('loaded')" onerror="this.remove()"`:"")}></div>
    <div class="cardbody">
     <div class="name">${esc(it.name)}${claimed[it.id]?' <span title="Sudah claim">✅</span>':""}</div>
     <div class="game">🎮 ${esc(it.game)}</div>
