@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Pantauan UGC Roblox — Stok Live Gratis</title>
+<meta name="description" content="Pantau stok UGC limited gratis Roblox secara live: item tersedia, stok menipis, misi klaim, dan tombol main ke map.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23d946ef'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle'%3E🎁%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#07060f;--panel:#121124;--panel2:#191736;--line:#2b2852;--text:#f4f2ff;--muted:#aaa6c8;--violet:#8b5cf6;--pink:#ec4899;--cyan:#22d3ee;--green:#22c55e;--red:#ef4444;--amber:#f59e0b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#3b0764 0,transparent 60%),radial-gradient(700px 420px at -10% 20%,#083344 0,transparent 55%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}.wrap{max-width:1240px;margin:auto;padding:0 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(7,6,15,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:12px;padding:12px 0}.logo{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,var(--violet),var(--pink));box-shadow:0 0 24px #d946ef66}
+h1{font-size:clamp(20px,4vw,30px);margin:0;line-height:1.1}h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+#refreshBtn{margin-left:auto;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;min-height:44px}
+#refreshBtn:disabled{opacity:.55}
+.hero{padding:22px 0 6px}.hero p{color:var(--muted);max-width:720px;line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stat{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{font-size:clamp(20px,4vw,30px);display:block}.stat span{color:var(--muted);font-size:12px}
+#statusLine{color:var(--muted);font-size:13px;margin:6px 0 14px}#statusLine b{color:var(--cyan)}
+.controls{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
+.controls input,.controls select{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:0 14px;font-size:15px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 15px;border-radius:999px;cursor:pointer;font-weight:700;min-height:42px}
+.pill.active{background:linear-gradient(90deg,var(--violet),var(--pink));color:#fff;border-color:transparent;box-shadow:0 0 18px #ec489955}
+section{padding:18px 0}h2{font-size:clamp(20px,3.4vw,27px);margin:0 0 4px}.secsub{color:var(--muted);margin:0 0 14px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{position:relative;aspect-ratio:1/1;background:radial-gradient(circle at 50% 35%,#312e81,#0b0a1c 75%);display:grid;place-items:center;overflow:hidden}
+.thumb .letter{font-size:64px;font-weight:900;color:#6366f1;text-shadow:0 0 30px #6366f188}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.thumb img.loaded{opacity:1}
+.badge{position:absolute;top:10px;left:10px;z-index:2;font-size:11px;font-weight:900;letter-spacing:.06em;padding:5px 10px;border-radius:999px;color:#04150a;background:var(--green);box-shadow:0 0 16px #22c55e77}
+.badge.out{background:var(--red);color:#fff;box-shadow:0 0 16px #ef444466}.badge.low{background:var(--amber);color:#1a1000}.badge.soon{background:var(--cyan);color:#03202a}
+.cardbody{padding:12px;display:flex;flex-direction:column;gap:7px;flex:1}
+.name{font-weight:800;line-height:1.25;font-size:15px}.game{color:var(--muted);font-size:12.5px;line-height:1.35}
+.stockrow{display:flex;justify-content:space-between;font-size:13px;margin-top:auto}.stockrow b{font-size:15px}
+.bar{height:8px;border-radius:99px;background:#26234a;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .5s}
+.bar.low i{background:linear-gradient(90deg,var(--amber),var(--red))}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.btn{min-height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:14px;padding:8px}
+.btn-play{background:linear-gradient(90deg,#16a34a,#22c55e);color:#04150a}.btn-detail{background:linear-gradient(90deg,var(--violet),var(--pink));color:#fff}
+.btn.disabled{background:#2a2847;color:var(--muted);pointer-events:none}
+.ranklist{display:grid;gap:8px}.rank{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:10px 14px;cursor:pointer;min-height:52px}
+.rank .no{font-size:20px;font-weight:900;color:var(--pink);min-width:28px}.rank small{color:var(--muted);display:block}.rank .r{margin-left:auto;font-weight:800;color:var(--amber);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:9px 13px;cursor:pointer;font-size:13px;min-height:40px}
+.chip.active{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#fff}.chip span{color:var(--muted)}.chip.active span{color:#e0e7ff}
+.steps{display:grid;grid-template-columns:1fr;gap:12px}.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}.step .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,var(--violet),var(--pink));margin-bottom:8px}.step p{color:var(--muted);line-height:1.55;margin:6px 0 0}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:22px 0 40px;line-height:1.6}
+.overlay{position:fixed;inset:0;background:rgba(3,2,10,.78);backdrop-filter:blur(6px);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}.modal{background:var(--panel);border:1px solid var(--line);border-radius:22px 22px 0 0;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:18px}
+.modal .thumb{border-radius:16px;aspect-ratio:16/10}.modal h3{font-size:22px;margin:14px 0 4px}
+.mission{background:#1e1b4b;border:1px solid #4338ca;border-radius:14px;padding:14px;line-height:1.6;margin:12px 0}
+.modal ol{color:var(--muted);line-height:1.65;padding-left:20px}.modal .actions{grid-template-columns:1fr 1fr 1fr}
+#closeBtn{float:right;background:var(--panel2);color:var(--text);border:1px solid var(--line);width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 10px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}.controls{grid-template-columns:2fr 1fr 1fr}.steps{grid-template-columns:repeat(4,1fr)}.overlay{align-items:center}.modal{border-radius:22px}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+<div class="logo">🎁</div>
+<div><h1>Pantauan <span class="grad">UGC Roblox</span></h1><div class="sub">Stok live • Gratis</div></div>
+<button id="refreshBtn" type="button">↻ Refresh</button>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+<p>Item UGC limited gratis Roblox dengan stok yang dicek langsung ke API Roblox. Klaim yang stoknya menipis duluan sebelum kehabisan.</p>
+<div class="stats">
+<div class="stat"><b id="stTotal">–</b><span>Total item</span></div>
+<div class="stat"><b id="stAvail">–</b><span>Tersedia</span></div>
+<div class="stat"><b id="stToday">–</b><span>Baru hari ini</span></div>
+<div class="stat"><b id="stOut">–</b><span>Habis</span></div>
+</div>
+<div id="statusLine">Memuat katalog…</div>
+<div class="controls">
+<input id="q" type="search" placeholder="Cari item atau game…" aria-label="Cari item atau game">
+<select id="minStock" aria-label="Stok minimum">
+<option value="0">Stok min: semua</option><option value="1">Stok min: 1+</option><option value="10">Stok min: 10+</option><option value="100">Stok min: 100+</option><option value="1000">Stok min: 1.000+</option>
+</select>
+<select id="sortBy" aria-label="Urutkan">
+<option value="new">Paling baru</option><option value="hot">Paling laris</option><option value="stock-asc">Stok tertipis</option><option value="stock-desc">Stok terbanyak</option><option value="az">Nama A–Z</option>
+</select>
+</div>
+<div class="pills" id="pills">
+<button class="pill active" data-filter="all" type="button">Semua</button>
+<button class="pill" data-filter="avail" type="button">Tersedia</button>
+<button class="pill" data-filter="today" type="button">Hari ini</button>
+<button class="pill" data-filter="out" type="button">Habis</button>
+</div>
+</div>
+
+<section id="laris"><h2>🔥 UGC Paling Laris</h2><p class="secsub">Stoknya paling cepat menipis — klaim duluan sebelum kehabisan.</p><div class="ranklist" id="rankList"></div></section>
+
+<section id="katalog"><h2>Katalog UGC Gratis</h2><p class="secsub" id="countLine">Memuat…</p><div class="grid" id="grid"></div></section>
+
+<section id="game"><h2>Semua Game</h2><p class="secsub">Klik nama map untuk menyaring item dari game itu. Klik lagi untuk membatalkan.</p><div class="chips" id="gameChips"></div></section>
+
+<section id="panduan"><h2>Panduan Cara Klaim</h2><p class="secsub">Empat langkah yang sama untuk hampir semua UGC gratis di daftar ini.</p>
+<div class="steps">
+<div class="step"><div class="n">1</div><b>Pilih itemnya</b><p>Cari item yang masih TERSEDIA, lalu klik Detail untuk membaca misi klaimnya.</p></div>
+<div class="step"><div class="n">2</div><b>Baca misinya dulu</b><p>Ada yang kumpulkan koin/poin, selesaikan obby/quest, redeem code, sampai AFK timer.</p></div>
+<div class="step"><div class="n">3</div><b>Kerjakan di map-nya</b><p>Klik tombol hijau ▶ Main untuk langsung ke map Roblox-nya, kerjakan misi sampai progres penuh.</p></div>
+<div class="step"><div class="n">4</div><b>Klaim sebelum habis</b><p>Tekan tombol klaim di dalam game. Stok limited tidak kembali setelah habis.</p></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+Katalog &amp; info misi bersumber dari <a href="https://nannxyz.pages.dev/" target="_blank" rel="noopener">nannxyz.pages.dev</a> (terima kasih!). Stok dicek live dari API ekonomi Roblox, gambar dari Roblox Thumbnails API. Situs pantauan tidak berafiliasi dengan Roblox Corporation. Stok bisa berubah sewaktu-waktu — angka live adalah perkiraan terakhir dari API.
+</div></footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+<div class="modal">
+<button id="closeBtn" type="button" aria-label="Tutup">✕</button>
+<div class="thumb" id="mThumb"><span class="letter" id="mLetter">?</span><img id="mImg" alt=""></div>
+<h3 id="mName"></h3><div class="game" id="mGame"></div>
+<div class="stockrow" style="margin-top:12px"><span id="mStock"></span><b id="mPct"></b></div>
+<div class="bar" id="mBarWrap"><i id="mBar"></i></div>
+<div class="mission"><b>🎯 Misi UGC</b><div id="mMission"></div></div>
+<ol id="mSteps"></ol>
+<div class="actions">
+<a class="btn btn-play" id="mPlay" target="_blank" rel="noopener">▶ Main</a>
+<a class="btn btn-detail" id="mItem" target="_blank" rel="noopener">Item Roblox</a>
+<button class="btn" id="mClaim" type="button" style="background:var(--panel2);color:var(--text);border:1px solid var(--line)">Sudah Claim</button>
+</div>
+</div></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=n=>n==null?"–":Number(n).toLocaleString("id-ID");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let ITEMS=[],filter="all",gameFilter=null,modalItem=null,stockRunning=false;
+let claimed={};try{claimed=JSON.parse(localStorage.getItem("ugc-claimed-v1")||"{}")}catch(e){}
+const assetIdOf=it=>{const m=/catalog\/(\d+)/.exec(it.itemUrl||"");return m?m[1]:null};
+const pct=it=>(it.left==null||!it.total)?null:Math.max(0,Math.min(100,Math.round(it.left/it.total*100)));
+function statusOf(it){if(it.soon)return"soon";if(it.out||it.left===0)return"out";const p=pct(it);if(p!=null&&p<=15)return"low";return"ok"}
+const badge=it=>({ok:'<span class="badge">TERSEDIA</span>',low:'<span class="badge low">MENIPIS</span>',out:'<span class="badge out">HABIS</span>',soon:'<span class="badge soon">SEGERA RILIS</span>'}[statusOf(it)]);
+function playUrl(it){return it.gameUrl||("https://www.roblox.com/discover/?Keyword="+encodeURIComponent(it.game||""))}
+
+function cardHTML(it){
+  const p=pct(it),out=statusOf(it)==="out",aid=assetIdOf(it);
+  const stock=it.left==null?`<span>${esc(it.stockLabel||"Stok cek di game")}</span><b></b>`
+    :`<span><b>${fmt(it.left)}</b>${it.total?" / "+fmt(it.total):""}</span><b>${p==null?"":p+"%"}</b>`;
+  return `<article class="card" data-card="${it.id}">
+   <div class="thumb">${badge(it)}<span class="letter">${esc((it.name||"?").trim()[0].toUpperCase())}</span>
+   <img loading="lazy" alt="Foto ${esc(it.name)}" ${aid?`data-asset="${aid}"`:""} data-catalog-img="${it.img&&String(it.img).startsWith("data:")?"1":""}"></div>
+   <div class="cardbody">
+    <div class="name">${esc(it.name)}${claimed[it.id]?' <span title="Sudah claim">✅</span>':""}</div>
+    <div class="game">🎮 ${esc(it.game)}</div>
+    <div class="stockrow" data-stock="${it.id}">${stock}</div>
+    ${p==null?"":`<div class="bar ${p<=15?"low":""}" data-bar="${it.id}"><i style="width:${p}%"></i></div>`}
+    <div class="actions">
+     ${out?'<span class="btn btn-play disabled">Sudah Habis</span>':`<a class="btn btn-play" href="${esc(playUrl(it))}" target="_blank" rel="noopener">▶ Main</a>`}
+     <button class="btn btn-detail" type="button" data-detail="${it.id}">🔍 Detail</button>
+    </div>
+   </div></article>`;
+}
+
+function filtered(){
+  const q=$("q").value.trim().toLowerCase(),min=parseInt($("minStock").value,10)||0;
+  let list=ITEMS.filter(it=>{
+    if(gameFilter&&it.game!==gameFilter)return false;
+    if(filter==="avail"&&statusOf(it)==="out")return false;
+    if(filter==="out"&&statusOf(it)!=="out")return false;
+    if(filter==="today"&&!it.today)return false;
+    if(min&&(it.left==null||it.left<min))return false;
+    if(q&&!(it.name+" "+it.game).toLowerCase().includes(q))return false;
+    return true;
+  });
+  const mode=$("sortBy").value;
+  list.sort((a,b)=>{
+    if(mode==="stock-asc")return (a.left??1e15)-(b.left??1e15);
+    if(mode==="stock-desc")return (b.left??-1)-(a.left??-1);
+    if(mode==="hot")return (pct(a)??101)-(pct(b)??101);
+    if(mode==="az")return a.name.localeCompare(b.name);
+    return (b.seq??b.id)-(a.seq??a.id);
+  });
+  return list;
+}
+
+function render(){
+  const list=filtered();
+  $("grid").innerHTML=list.length?list.map(cardHTML).join(""):'<div class="empty"><b>Tidak ada item yang cocok</b><br>Coba ubah kata kunci, filter, atau stok minimum.</div>';
+  $("countLine").innerHTML=`Menampilkan <b>${fmt(list.length)}</b> dari ${fmt(ITEMS.length)} item`+(gameFilter?` dari game “${esc(gameFilter)}”`:"");
+  $("stTotal").textContent=fmt(ITEMS.length);
+  $("stAvail").textContent=fmt(ITEMS.filter(i=>statusOf(i)!=="out").length);
+  $("stToday").textContent=fmt(ITEMS.filter(i=>i.today).length);
+  $("stOut").textContent=fmt(ITEMS.filter(i=>statusOf(i)==="out").length);
+  renderRank();applyThumbs();
+}
+function renderRank(){
+  const top=ITEMS.filter(i=>i.left>0&&pct(i)!=null).slice().sort((a,b)=>pct(a)-pct(b)).slice(0,6);
+  $("rankList").innerHTML=top.map((it,i)=>`<button class="rank" type="button" data-detail="${it.id}"><span class="no">${i+1}</span><span><b>${esc(it.name)}</b><small>🎮 ${esc(it.game)}</small></span><span class="r">${fmt(it.left)}/${fmt(it.total)} sisa</span></button>`).join("");
+}
+function renderGames(){
+  const counts={};ITEMS.forEach(it=>counts[it.game]=(counts[it.game]||0)+1);
+  const names=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
+  $("gameChips").innerHTML=names.map(g=>`<button class="chip ${g===gameFilter?"active":""}" type="button" data-game="${esc(g)}">${esc(g)} <span>(${counts[g]})</span></button>`).join("");
+}
+
+/* ---------- Gambar: Roblox Thumbnails API (batch 50) via cermin roproxy ---------- */
+const thumbCache={};
+async function loadThumbs(){
+  const ids=[...new Set(ITEMS.map(assetIdOf).filter(Boolean))].filter(id=>!(id in thumbCache));
+  for(let i=0;i<ids.length;i+=50){
+    const batch=ids.slice(i,i+50);
+    const qs=`assetIds=${batch.join(",")}&size=420x420&format=Png&isCircular=false`;
+    let data=null;
+    for(const host of ["https://thumbnails.roproxy.com","https://thumbnails.roblox.com"]){
+      try{const r=await fetch(`${host}/v1/assets?${qs}`);if(r.ok){data=(await r.json()).data;break}}catch(e){}
+    }
+    batch.forEach(id=>thumbCache[id]=null);
+    (data||[]).forEach(d=>{if(d.state==="Completed"&&d.imageUrl)thumbCache[String(d.targetId)]=d.imageUrl});
+    applyThumbs();
+  }
+}
+function applyThumbs(){
+  document.querySelectorAll("img[data-asset]").forEach(img=>{
+    if(img.dataset.done)return;
+    const url=thumbCache[img.dataset.asset];
+    if(url===undefined)return; // batch belum sampai
+    img.dataset.done="1";
+    const item=ITEMS.find(i=>String(assetIdOf(i))===img.dataset.asset);
+    const fallback=()=>{ // thumbnail gagal -> gambar katalog -> placeholder huruf
+      if(item&&item.img&&String(item.img).startsWith("data:")&&img.src!==item.img){img.onerror=()=>img.remove();img.src=item.img}
+      else img.remove();
+    };
+    if(url){img.onload=()=>img.classList.add("loaded");img.onerror=fallback;img.src=url}
+    else fallback();
+  });
+  // item tanpa assetId tapi punya gambar katalog
+  document.querySelectorAll('img[data-catalog-img="1"]:not([data-asset])').forEach(img=>{});
+}
+
+/* ---------- Stok live: economy.roproxy.com ---------- */
+const CACHE_KEY="ugc-live-stock-v1",CACHE_TTL=10*60*1000;
+function readCache(){try{return JSON.parse(localStorage.getItem(CACHE_KEY)||"{}")}catch(e){return{}}}
+async function fetchStock(aid){
+  const r=await fetch(`https://economy.roproxy.com/v2/assets/${aid}/details`);
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const d=await r.json(),det=d.CollectiblesItemDetails||{};
+  const remaining=typeof d.Remaining==="number"?d.Remaining:(typeof det.Remaining==="number"?det.Remaining:null);
+  const total=typeof det.TotalQuantity==="number"?det.TotalQuantity:(typeof d.TotalQuantity==="number"?d.TotalQuantity:null);
+  if(remaining==null)throw new Error("Remaining kosong");
+  return[remaining,total];
+}
+function applyStock(aid,left,total){
+  ITEMS.filter(i=>assetIdOf(i)===aid).forEach(it=>{
+    it.left=left;if(total)it.total=total;it.out=left===0;
+    const row=document.querySelector(`[data-stock="${it.id}"]`),p=pct(it);
+    if(row)row.innerHTML=`<span><b>${fmt(left)}</b>${it.total?" / "+fmt(it.total):""}</span><b>${p==null?"":p+"%"}</b>`;
+    const bar=document.querySelector(`[data-bar="${it.id}"] i`);if(bar&&p!=null)bar.style.width=p+"%";
+  });
+}
+async function checkLiveStock(force){
+  if(stockRunning||!ITEMS.length)return;stockRunning=true;
+  const btn=$("refreshBtn");btn.disabled=true;btn.textContent="↻ Mengecek…";
+  const cache=readCache(),now=Date.now();
+  const targets=[...new Set(ITEMS.filter(i=>!i.soon&&i.left!=null&&!i.stockLabel&&assetIdOf(i)).map(assetIdOf))];
+  const todo=[];let fromCache=0;
+  targets.forEach(aid=>{
+    const hit=cache[aid];
+    if(!force&&hit&&now-hit[2]<CACHE_TTL){applyStock(aid,hit[0],hit[1]);fromCache++}
+    else todo.push(aid);
+  });
+  let done=0,failed=0,idx=0,nextStart=0;
+  const progress=()=>{$("statusLine").innerHTML=`Mengecek stok live… <b>${done+fromCache}/${targets.length}</b> item`};
+  progress();
+  async function worker(){
+    while(idx<todo.length){
+      const aid=todo[idx++];
+      const wait=Math.max(0,nextStart-Date.now());nextStart=Math.max(Date.now(),nextStart)+150;
+      if(wait)await new Promise(r=>setTimeout(r,wait));
+      try{
+        const[left,total]=await fetchStock(aid);
+        cache[aid]=[left,total,Date.now()];
+        try{localStorage.setItem(CACHE_KEY,JSON.stringify(cache))}catch(e){}
+        applyStock(aid,left,total);
+      }catch(e){failed++}
+      done++;progress();
+    }
+  }
+  await Promise.all([worker(),worker(),worker()]);
+  const time=new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
+  $("statusLine").innerHTML=`Stok live terakhir dicek <b>${time}</b> — ${fmt(targets.length-failed)} item terverifikasi${failed?`, ${failed} gagal (angka katalog ditampilkan)`:""}. Refresh otomatis tiap 5 menit.`;
+  btn.disabled=false;btn.textContent="↻ Refresh";stockRunning=false;
+  renderRank();
+  $("stAvail").textContent=fmt(ITEMS.filter(i=>statusOf(i)!=="out").length);
+  $("stOut").textContent=fmt(ITEMS.filter(i=>statusOf(i)==="out").length);
+}
+
+/* ---------- Katalog: live dari referensi, fallback snapshot ---------- */
+async function loadCatalog(){
+  try{
+    const r=await fetch("https://nannxyz.pages.dev/",{cache:"no-store"});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    const t=await r.text(),marker="var ITEMS = ",s=t.indexOf(marker);
+    if(s<0)throw new Error("format katalog berubah");
+    // potong array JSON dengan pemindai kurung yang sadar string
+    let i=s+marker.length,depth=0,inStr=false,escNext=false;
+    for(;i<t.length;i++){const c=t[i];
+      if(escNext){escNext=false;continue}
+      if(c==="\\"){escNext=true;continue}
+      if(c==='"'){inStr=!inStr;continue}
+      if(inStr)continue;
+      if(c==="[")depth++;else if(c==="]"){depth--;if(depth===0){i++;break}}
+    }
+    ITEMS=JSON.parse(t.slice(s+marker.length,i));
+    $("statusLine").textContent="Katalog live dimuat. Mengecek stok…";
+  }catch(e){
+    const r=await fetch("data.json");const d=await r.json();ITEMS=d.items;
+    $("statusLine").textContent="Sumber katalog live tidak terjangkau — menampilkan snapshot "+d.snapshot+". Mengecek stok…";
+  }
+  render();renderGames();loadThumbs();checkLiveStock(false);
+}
+
+/* ---------- Detail / modal ---------- */
+function openModal(it){
+  modalItem=it;
+  $("mName").textContent=it.name;$("mGame").textContent="🎮 "+it.game;
+  $("mLetter").textContent=(it.name||"?").trim()[0].toUpperCase();
+  const img=$("mImg"),aid=assetIdOf(it),url=aid?thumbCache[aid]:null;
+  img.classList.remove("loaded");img.removeAttribute("src");
+  const src=url||(it.img&&String(it.img).startsWith("data:")?it.img:null);
+  if(src){img.onload=()=>img.classList.add("loaded");img.onerror=()=>img.removeAttribute("src");img.src=src}
+  const p=pct(it);
+  $("mStock").innerHTML=it.left==null?esc(it.stockLabel||"Stok cek di game"):`Stok: <b>${fmt(it.left)}</b>${it.total?" / "+fmt(it.total):""}`;
+  $("mPct").textContent=p==null?"":p+"% tersisa";
+  $("mBarWrap").style.display=p==null?"none":"";$("mBar").style.width=(p||0)+"%";
+  const steps=it.steps&&it.steps.length?it.steps:["Masuk ke map lewat tombol Main, cari papan FREE UGC / menu Quest, kerjakan misinya, lalu tekan Claim sebelum stok habis."];
+  $("mMission").textContent=steps[0];
+  $("mSteps").innerHTML=steps.map(s=>`<li>${esc(s)}</li>`).join("");
+  const play=$("mPlay");play.href=playUrl(it);
+  play.className="btn btn-play"+(statusOf(it)==="out"?" disabled":"");
+  play.textContent=statusOf(it)==="out"?"Sudah Habis":"▶ Main";
+  const itemBtn=$("mItem");
+  if(it.itemUrl){itemBtn.href=it.itemUrl;itemBtn.style.display=""}else itemBtn.style.display="none";
+  $("mClaim").textContent=claimed[it.id]?"✅ Sudah Claim (batalkan)":"Sudah Claim";
+  $("overlay").classList.add("open");
+}
+document.addEventListener("click",e=>{
+  const d=e.target.closest("[data-detail]");
+  if(d){const it=ITEMS.find(i=>i.id==d.dataset.detail);if(it)openModal(it);return}
+  const g=e.target.closest("[data-game]");
+  if(g){gameFilter=gameFilter===g.dataset.game?null:g.dataset.game;render();renderGames();$("katalog").scrollIntoView({behavior:"smooth"});return}
+  const p=e.target.closest("[data-filter]");
+  if(p){filter=p.dataset.filter;document.querySelectorAll(".pill").forEach(x=>x.classList.toggle("active",x===p));render()}
+});
+$("q").addEventListener("input",render);
+$("minStock").addEventListener("change",render);
+$("sortBy").addEventListener("change",render);
+$("refreshBtn").addEventListener("click",()=>checkLiveStock(true));
+$("closeBtn").addEventListener("click",()=>$("overlay").classList.remove("open"));
+$("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))$("overlay").classList.remove("open")});
+$("mClaim").addEventListener("click",()=>{
+  if(!modalItem)return;
+  if(claimed[modalItem.id])delete claimed[modalItem.id];else claimed[modalItem.id]=1;
+  try{localStorage.setItem("ugc-claimed-v1",JSON.stringify(claimed))}catch(e){}
+  openModal(modalItem);render();
+});
+loadCatalog();
+setInterval(()=>checkLiveStock(false),5*60*1000);
+</script>
+</body>
+</html>
